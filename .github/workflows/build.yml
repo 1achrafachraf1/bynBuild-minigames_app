@@ -32,6 +32,7 @@ jobs:
           rm -rf test analysis_options.yaml
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's|android:label="[^"]*"|android:label="ساحة الألعاب"|' $M
+          cp -r icon_res/. android/app/src/main/res/
           if [ -f android/app/build.gradle.kts ]; then
             printf '\ntasks.configureEach { if (name.contains("AarMetadata")) enabled = false }\n' >> android/app/build.gradle.kts
           else
